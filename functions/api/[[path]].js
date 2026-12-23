@@ -361,18 +361,30 @@ export async function onRequest({ request, env }) {
         !payload["bot-field"] && !payload["newsletter-bot-field"],
         "Unable to submit this form",
       );
-      check(
-        typeof payload.email === "string" &&
-          /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(payload.email) &&
-          payload.email.length <= 254,
-        "Enter a valid email",
-      );
-      const clean = { email: payload.email };
-      if (data.kind === "contact") {
+      const clean = {};
+      // An adult phone number is enough for a callback. Preserve the
+      // previous contact fields for cached pages and require newsletter email.
+      if (data.kind === "newsletter" || payload.email) {
         check(
-          /^\+?[0-9\s()-]{10,20}$/.test(payload.phone || ""),
-          "Enter a valid parent phone number",
+          typeof payload.email === "string" &&
+            /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(payload.email) &&
+            payload.email.length <= 254,
+          "Enter a valid email",
         );
+        clean.email = payload.email;
+      }
+      if (data.kind === "contact") {
+        const phone = text(payload.phone, 25);
+        check(
+          /^\+?[0-9 ()-]{7,24}$/.test(phone) &&
+            /^\d{7,15}$/.test(phone.replace(/\D/g, "")),
+          "Enter an adult contact number with 7 to 15 digits.",
+        );
+        if (payload.subject !== undefined) {
+          clean.subject = text(payload.subject, 80);
+          check(clean.subject, "Choose a subject");
+        }
+        clean.campaign = text(payload.campaign, 48);
         for (const key of ["student", "phone", "class", "message"])
           clean[key] = text(payload[key], key === "message" ? 2000 : 120);
         clean.batch = Array.isArray(payload.batch)
