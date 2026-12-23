@@ -151,13 +151,26 @@ async function inquiries(more = false) {
   const data = await api(`/inquiries?offset=${more ? inquiryOffset : 0}`);
   table(
     $("inquiries"),
-    ["Received", "Type", "Source", "Details"],
-    data.rows.map((r) => [
-      date(r.created_at),
-      r.kind,
-      r.source,
-      JSON.stringify(JSON.parse(r.payload_json)),
-    ]),
+    ["Received", "Request", "Contact", "Details", "Source"],
+    data.rows.map((r) => {
+      const details = JSON.parse(r.payload_json);
+      const contact = document.createElement("div");
+      if (details.phone) {
+        const phone = document.createElement("a");
+        phone.href = "tel:" + details.phone.replace(/[^+0-9]/g, "");
+        phone.textContent = details.phone;
+        contact.append(phone, document.createElement("br"));
+      }
+      if (details.email) contact.append(document.createTextNode(details.email));
+      const note = [details.student, details.class, details.batch?.join(", "), details.message];
+      return [
+        date(r.created_at),
+        details.subject || r.kind,
+        contact,
+        note.filter(Boolean).join(" · ") || "—",
+        [r.source, details.campaign].filter(Boolean).join(" / "),
+      ];
+    }),
     more,
   );
   inquiryOffset = data.nextOffset;

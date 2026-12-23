@@ -249,6 +249,7 @@ async function init() {
       answers = data.submittedAt
         ? data.answers
         : session.pending || data.answers;
+      $("alternative").hidden = true;
       showAttempt(data);
       if (!data.submittedAt && Date.now() + offset < data.deadline) save();
       return;
@@ -274,16 +275,17 @@ async function init() {
     if (selected && tests.some((t) => t.slug === selected))
       $("test").value = selected;
     const update = () => {
-      $("duration").textContent = tests.length
-        ? `${$("test").selectedOptions[0].dataset.duration} minutes · timer starts when you begin`
-        : "No tests are published yet. Please check back after Gunjan’s review.";
+      const option = $("test").selectedOptions[0];
+      if (option) $("duration").textContent = option.dataset.duration + " minutes · timer starts when you begin";
     };
     $("test").onchange = update;
     update();
+    $("intro").hidden = !tests.length;
+    $("alternative").hidden = Boolean(tests.length);
+    $("availability").textContent = "No timed test is available right now.";
     $("begin").disabled = !tests.length;
-  } catch (e) {
-    message(e.message, true);
-    $("test").innerHTML = "<option>Tests unavailable</option>";
+  } catch {
+    $("availability").textContent = "Timed tests could not load. Please refresh to retry.";
   }
   loading = false;
 }

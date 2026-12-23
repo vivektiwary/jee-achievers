@@ -11,6 +11,9 @@ for (const path of [
   "teacher-in-marathahalli",
   "best-teacher-spice-garden-bangalore",
   "iit-jee-maths-coaching-marathahalli",
+  "class-12-maths-tuition",
+  "class-12-physics-tuition",
+  "international-maths-tuition",
   "test-page",
   "admin",
 ]) {

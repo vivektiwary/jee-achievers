@@ -1,27 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://www.jeepinnacle.com/</loc>
-    <lastmod>2026-06-12</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
-  </url>
-  <url>
-    <loc>https://www.jeepinnacle.com/teacher-in-marathahalli/</loc>
-    <lastmod>2026-06-12</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://www.jeepinnacle.com/best-teacher-spice-garden-bangalore/</loc>
-    <lastmod>2026-06-12</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://www.jeepinnacle.com/iit-jee-maths-coaching-marathahalli/</loc>
-    <lastmod>2026-06-12</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
+  <url><loc>https://www.jeepinnacle.com/</loc></url>
+  <url><loc>https://www.jeepinnacle.com/teacher-in-marathahalli/</loc></url>
+  <url><loc>https://www.jeepinnacle.com/best-teacher-spice-garden-bangalore/</loc></url>
+  <url><loc>https://www.jeepinnacle.com/iit-jee-maths-coaching-marathahalli/</loc></url>
+  <url><loc>https://www.jeepinnacle.com/class-12-maths-tuition/</loc></url>
+  <url><loc>https://www.jeepinnacle.com/class-12-physics-tuition/</loc></url>
+  <url><loc>https://www.jeepinnacle.com/international-maths-tuition/</loc></url>
 </urlset>
